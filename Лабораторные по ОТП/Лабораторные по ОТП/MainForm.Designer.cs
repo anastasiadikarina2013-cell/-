@@ -24,7 +24,6 @@
             ClientSize = new Size(800, 450);
             Name = "MainForm";
             Text = "Главное меню";
-            Load += MainForm_Load;
             ResumeLayout(false);
         }
     }

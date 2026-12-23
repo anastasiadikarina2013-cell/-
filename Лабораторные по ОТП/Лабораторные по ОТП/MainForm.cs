@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Windows.Forms;
+using Лабораторные_по_ОТП.Reports;
 using Лабораторные_по_ОТП.Repositories;
 
 namespace Лабораторные_по_ОТП
@@ -47,15 +48,20 @@ namespace Лабораторные_по_ОТП
             операции.DropDownItems.AddRange(new ToolStripItem[] { путевые, закрепления });
 
             var отчеты = new ToolStripMenuItem("Отчеты");
+            var сформировать = new ToolStripMenuItem("Сформировать отчёт");
+            сформировать.Click += (s, e) =>
+            {
+                var form = new ReportForm(
+                    new WordReport(_busRepo, _routeRepo, _empRepo),
+                    new ExcelReport(_waybillRepo, _busRepo),
+                    new PdfReport(_waybillRepo));
+                form.ShowDialog();
+            };
+            отчеты.DropDownItems.Add(сформировать);
 
             menuStrip.Items.AddRange(new ToolStripItem[] { справочники, операции, отчеты });
             this.MainMenuStrip = menuStrip;
             this.Controls.Add(menuStrip);
-        }
-
-        private void MainForm_Load(object sender, EventArgs e)
-        {
-
         }
     }
 }
